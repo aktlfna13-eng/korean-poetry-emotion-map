@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="한국 근대 명시 15편의 감정을 분석하고 다이어그램, 감정 이미지, 유사 감성 시 추천을 제공하는 웹앱">
-<title>명시 감정 지도</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>한국시 감정 서가</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <style>
 /* Layout: 좌측 시 목록(서가) + 우측 분석 지면. 청자빛 한지 위에 쪽빛 먹. 감정 8색은 검증된 범주형 팔레트 순서대로. */
 :root{
@@ -156,50 +155,224 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
   .sheet{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){#tip{transition:none}}
+/* Reading layout */
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --bg:#f5f1e9; --surface:#fffdf9; --ink:#142e2a; --ink-2:#36514b; --muted:#526963;
+  --line:#d8e1d8; --accent:#146251; --accent-soft:#ddede4; --seq:#246655;
+  --e1:#2866a7; --e2:#b84d20; --e3:#1c785c; --e4:#8c5c05; --e5:#a7355b; --e6:#557332; --e7:#6751a1; --e8:#ae413f;
+  --f-display:"Noto Serif KR","Batang",serif;
+  --f-poem:"Noto Serif KR","Batang",serif;
+  --f-ui:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --bg:#f5f1e9; --surface:#fffdf9; --ink:#142e2a; --ink-2:#36514b; --muted:#526963;
+    --line:#d8e1d8; --accent:#146251; --accent-soft:#ddede4; --seq:#246655;
+    --e1:#2866a7; --e2:#b84d20; --e3:#1c785c; --e4:#8c5c05; --e5:#a7355b; --e6:#557332; --e7:#6751a1; --e8:#ae413f;
+  }
+}
+body {
+  padding:0 max(20px,env(safe-area-inset-right)) 44px max(20px,env(safe-area-inset-left));
+  background:linear-gradient(165deg,#e9efe5 0,#f5f1e9 405px);
+}
+button,summary { -webkit-tap-highlight-color:transparent; }
+button:focus-visible,summary:focus-visible,a:focus-visible,[tabindex]:focus-visible {
+  outline:2px solid var(--accent);outline-offset:3px;
+}
+.catalog {max-width:1184px;margin:0 auto;}
+.masthead {
+  display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;
+  padding:28px 0 22px;border-bottom:1px solid #c9d7cf;
+}
+.masthead h1 {font:700 clamp(28px,4vw,43px)/1.25 var(--f-display);letter-spacing:-.055em;margin:0;}
+.masthead p {font-size:14px;margin:6px 0 0;color:var(--muted);}
+.masthead a {color:var(--accent);font-size:13px;text-underline-offset:4px;padding-bottom:3px;}
+.catalog-controls {margin:17px 0 14px;}
+.shelf-heading {display:flex;gap:12px;align-items:baseline;margin-bottom:6px;}
+.shelf-heading h2 {margin:0;font-size:15px;}
+.shelf-heading span {font-size:13px;color:var(--muted);}
+.shelf {
+  flex-direction:row;gap:8px;overflow-x:auto;scrollbar-width:thin;
+  padding:5px 3px 9px;scroll-padding:3px;
+}
+.shelf li {flex:0 0 auto;max-width:240px;}
+.shelf button {
+  display:grid;grid-template-columns:8px minmax(0,1fr);gap:8px;align-items:center;
+  width:auto;min-height:48px;max-width:100%;padding:8px 12px;box-sizing:border-box;
+  border:1px solid #d1ded5;border-radius:12px;background:#ffffff82;
+}
+.shelf .dot {width:8px;height:8px;}
+.shelf .t {font-family:var(--f-ui);font-size:14px;line-height:1.35;}
+.shelf .p {margin-top:3px;white-space:normal;}
+.shelf button[aria-current="true"] {background:#174d40;color:#fff;border-color:#174d40;box-shadow:none;}
+.shelf button[aria-current="true"] .p {color:#d5ece1;}
+.panel-switch {display:flex;gap:9px;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.view-tabs {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;
+  border:1px solid #cddbd1;border-radius:12px;padding:4px;background:#e5ece3;gap:3px;
+}
+.view-tabs button {
+  appearance:none;border:0;background:transparent;border-radius:8px;padding:8px 15px;
+  color:var(--ink-2);font:600 14px/1.4 var(--f-ui);white-space:nowrap;cursor:pointer;
+}
+.view-tabs button[aria-selected="true"] {
+  background:var(--surface);color:#095846;box-shadow:0 1px 4px #233f2d1f;
+}
+.tools {display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;}
+.tools details {position:relative;}
+.tools summary {
+  list-style:none;cursor:pointer;display:flex;min-height:43px;align-items:center;gap:7px;
+  padding:7px 12px;border:1px solid #cddbd1;border-radius:10px;background:var(--surface);
+  color:var(--ink-2);font:600 13px var(--f-ui);
+}
+.tools summary::-webkit-details-marker {display:none;}
+.tools summary::after {content:"+";font-size:16px;line-height:1;color:var(--accent);}
+.tools details[open] summary::after {content:"−";}
+.tool-panel {
+  position:absolute;right:0;top:calc(100% + 7px);z-index:5;width:min(350px,90vw);
+  background:var(--surface);padding:16px;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 12px 35px #1c392725;
+}
+.tools label {font-weight:600;}
+#mineStatus {color:#a03c24;margin:0;font-size:13px;}
+main {gap:0;}
+.workspace-view {min-width:0;display:grid;gap:15px;}
+.read-grid {display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:15px;align-items:start;}
+.read-grid > *, .chart-grid > * {min-width:0;}
+.sheet {border:1px solid #dde4da;border-radius:18px;padding:clamp(17px,2.2vw,26px);box-shadow:0 3px 9px #293c2a09;}
+.poem {
+  position:relative;background:#fffdf8;
+  border-top:4px solid #af7849;
+}
+.poem h2 {font:700 clamp(27px,4vw,43px)/1.35 var(--f-display);letter-spacing:-.048em;}
+.poem .meta {margin:5px 0 13px;}
+.poem .text {
+  padding:10px 4px 2px 0;max-height:360px;overflow:auto;scrollbar-width:thin;
+  border-top:1px solid #e5dfd2;font-size:clamp(15px,1.52vw,18px);line-height:1.9;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.poem .text p:last-child {margin-bottom:0;}
+.poem .ln {min-height:1.4em;}
+.poem .legend {padding-top:8px;}
+.summary {
+  background:#edf5ee;border-color:#d1e2d6;gap:14px;
+}
+.summary .label {margin-bottom:4px;letter-spacing:.015em;}
+.summary .dominant .big {font:700 clamp(22px,3vw,31px)/1.3 var(--f-display);}
+.summary .chip {background:#fafffa;border-color:#c7dcd0;}
+.summary .bars .track {background:#dce9df;}
+.summary .bars {grid-template-columns:minmax(4.8em,auto) minmax(0,1fr) 3.1em;}
+.summary .facts {border-top:1px solid #d0dfd2;padding-top:10px;gap:5px 12px;}
+.summary .facts dd {overflow-wrap:anywhere;}
+.summary .interp {line-height:1.72;}
+.summary .key {background:#f9fcf8;border-color:#72a592;border-radius:0 8px 8px 0;}
+.flow-sheet {grid-column:1/-1;}
+.flow-sheet .scroll {max-width:100%;}
+.chart-grid {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:15px;align-items:start;}
+.chart-grid.compare {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.sec-h {margin-bottom:10px;}
+.sec-h h3 {font:700 21px/1.4 var(--f-display);letter-spacing:-.035em;}
+.scroll {scrollbar-width:thin;}
+.empty-result {margin:3px 0;color:var(--muted);font-size:14px;grid-column:1/-1;}
+.site-note {margin-top:21px;padding-top:14px;color:var(--muted);}
+.site-note a {color:var(--accent);text-underline-offset:3px;}
+@media (max-width:760px) {
+  body {padding:0 12px 30px;}
+  .masthead {padding:17px 0 13px;gap:6px 14px;}
+  .masthead p {font-size:12px;margin-top:4px;}
+  .masthead a {display:none;}
+  .catalog-controls {margin:10px 0;}
+  .shelf button {min-height:44px;padding:6px 9px;}
+  .panel-switch {flex-direction:column;gap:7px;margin-bottom:9px;}
+  .view-tabs,.tools {width:100%;}
+  .view-tabs button {font-size:13px;padding:7px 3px;}
+  .tools {justify-content:flex-start;gap:6px;}
+  .tools summary {min-height:34px;padding:4px 8px;}
+  .tool-panel {left:0;right:auto;}
+  .tools details:last-child .tool-panel {left:auto;right:0;width:min(285px,71vw);}
+  .workspace-view,.read-grid,.chart-grid,.chart-grid.compare {grid-template-columns:minmax(0,1fr);gap:10px;}
+  .sheet {padding:14px;}
+  .poem .meta {margin-bottom:8px;}
+  .poem .text {max-height:224px;}
+  .poem .legend {padding-top:3px;}
+  .summary {gap:10px;}
+  .summary .interp {font-size:14px;}
+}
+.shelf-nav {display:flex;gap:5px;margin-inline-start:auto;}
+.shelf-nav button {
+  width:34px;height:34px;display:grid;place-items:center;padding:0;line-height:1;
+  cursor:pointer;border:1px solid #cadbd0;border-radius:8px;background:var(--surface);
+  color:var(--accent);font:700 24px/1 var(--f-ui);
+}
+.shelf-nav button:disabled {color:#71837a;opacity:.56;cursor:default;}
 </style>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <h1><small>감성컴퓨팅 실습 · 한국 명시 감정 분석</small>명시 감정 지도</h1>
-    <p>한국 근대시 15편의 정서를 감정 사전과 문학적 해석으로 함께 분석합니다. 시를 고르면 감정 분포, 행별 흐름, 시어–감정–주제 다이어그램, 비슷한 감성의 시 추천이 나타납니다.</p>
+<div class="catalog">
+  <header class="masthead">
+    <div>
+      <h1>한국시 감정 서가</h1>
+      <p>시를 읽고 행마다 느껴지는 정서를 살펴보세요.</p>
+    </div>
+    <a href="https://github.com/aktlfna13-eng/korean-poetry-emotion-map#2-수록-작품과-출처">작품 출처와 분석 방법</a>
   </header>
-
-  <div class="app">
-    <aside>
-      <div>
-        <p class="label">시 목록</p>
-        <ul class="shelf" id="shelf"></ul>
+  <section class="catalog-controls" aria-labelledby="shelf-title">
+    <div class="shelf-heading">
+      <h2 id="shelf-title">작품 고르기</h2><span id="catalogCount"></span>
+      <div class="shelf-nav" aria-label="작품 목록 이동">
+        <button type="button" id="shelfPrev" aria-label="앞쪽 작품 목록 보기" aria-controls="shelf">‹</button>
+        <button type="button" id="shelfNext" aria-label="뒤쪽 작품 목록 보기" aria-controls="shelf">›</button>
       </div>
-      <div class="ctrl">
+    </div>
+    <ul class="shelf" id="shelf"></ul>
+  </section>
+  <div class="panel-switch">
+    <div class="view-tabs" role="tablist" aria-label="감정 서가 메뉴">
+      <button type="button" role="tab" id="view-read" aria-selected="true" aria-controls="panel-read">작품 읽기</button>
+      <button type="button" role="tab" id="view-analyze" aria-selected="false" aria-controls="panel-analyze" tabindex="-1">감정 분석</button>
+      <button type="button" role="tab" id="view-compare" aria-selected="false" aria-controls="panel-compare" tabindex="-1">작품 비교</button>
+      <button type="button" role="tab" id="view-image" aria-selected="false" aria-controls="panel-image" tabindex="-1">감정 그림</button>
+    </div>
+    <div class="tools">
+      <details>
+        <summary>분석 가중치</summary>
+        <div class="tool-panel"><div class="ctrl">
         <p class="label" style="margin:0">분석 가중치</p>
         <label for="w">감정 사전 반영 비율 <b id="wv">40%</b></label>
         <input type="range" id="w" min="0" max="100" step="10" value="40">
         <div class="row"><span>해석 중심</span><span>사전 중심</span></div>
         <p class="hint">최종 점수 = 해석 기반 프로필 × (1−w) + 감정 사전 점수 × w</p>
-      </div>
-      <form class="mine" id="mine">
-        <p class="label" style="margin:0">내 시 분석하기</p>
-        <input id="mtitle" placeholder="제목" value="엄마야 누나야">
+      </div></div>
+      </details>
+      <details id="inputTools">
+        <summary>내 시 분석</summary>
+        <div class="tool-panel"><form class="mine" id="mine">
+        <p id="mineStatus" role="status" hidden></p>
+        <input id="mtitle" aria-label="시 제목" placeholder="제목" value="엄마야 누나야">
         <textarea id="mtext" aria-label="시 본문">엄마야 누나야 강변 살자
 뜰에는 반짝이는 금모래 빛
 뒷문 밖에는 갈잎의 노래
 엄마야 누나야 강변 살자</textarea>
         <button class="btn" type="submit">분석하기</button>
         <p class="hint">직접 입력한 시는 감정 사전으로만 분석하고, 15편 중 가장 비슷한 시를 추천합니다.</p>
-      </form>
-    </aside>
-
-    <main id="main">
-      <section class="sheet hero">
-        <div class="poem">
+      </form></div>
+      </details>
+    </div>
+  </div>
+  <main id="main">
+    <section class="workspace-view" id="panel-read" role="tabpanel" aria-labelledby="view-read">
+<div class="read-grid">
+        <article class="sheet poem" aria-labelledby="ptitle">
           <h2 id="ptitle"></h2>
           <div class="meta" id="pmeta"></div>
-          <div class="text" id="ptext"></div>
+          <div class="text" id="ptext" tabindex="0" aria-label="시 본문"></div>
           <div class="legend" id="kwlegend"></div>
-        </div>
-        <div class="summary">
+        </article>
+        <div class="sheet summary">
           <div>
             <p class="label">지배 정서</p>
             <div class="dominant" id="dominant"></div>
@@ -212,27 +385,52 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
           </div>
           <blockquote class="key" id="keyline"></blockquote>
         </div>
-      </section>
 
-      <section class="grid2">
+        <div class="sheet flow-sheet">
+          <div class="sec-h"><h3>행별 감정 흐름</h3><p>각 행에서 감지된 시어 수</p></div>
+          <div class="scroll" id="flow"></div>
+          <div class="legend" id="flowLegend"></div>
+        </div>
+</div>
+</section>
+<section class="workspace-view" id="panel-analyze" role="tabpanel" aria-labelledby="view-analyze" hidden>
+<div class="chart-grid">
         <div class="sheet">
           <div class="sec-h"><h3>감정 프로필</h3><p>8대 정서, 비율(%)</p></div>
           <div id="radar"></div>
           <div class="legend" id="radarLegend"></div>
         </div>
-        <div class="sheet">
-          <div class="sec-h"><h3>행별 감정 흐름</h3><p>각 행에서 감지된 시어 수</p></div>
-          <div class="scroll" id="flow"></div>
-          <div class="legend" id="flowLegend"></div>
-        </div>
-      </section>
 
       <section class="sheet">
         <div class="sec-h"><h3>최종 분석 다이어그램</h3><p>시어 → 감정 → 주제로 이어지는 의미 구조</p></div>
         <div class="scroll" id="sankey"></div>
       </section>
 
-      <section class="sheet" id="imgSec">
+
+</div>
+</section>
+<section class="workspace-view" id="panel-compare" role="tabpanel" aria-labelledby="view-compare" hidden>
+<section class="sheet">
+        <div class="sec-h"><h3>비슷한 감성의 시</h3><p>감정 벡터 코사인 유사도 기준</p></div>
+        <div class="recs" id="recs"></div>
+      </section>
+
+
+      <section class="chart-grid compare">
+        <div class="sheet">
+          <div class="sec-h"><h3>감성 지도</h3><p>감정 벡터를 2차원으로 투영(PCA)</p></div>
+          <div id="map"></div>
+          <div class="legend" id="mapLegend"></div>
+          <dl class="axis-guide" id="mapGuide"></dl>
+        </div>
+        <div class="sheet">
+          <div class="sec-h"><h3>전체 비교</h3><p>시 × 정서 비율(%) · 행을 누르면 이동</p></div>
+          <div class="scroll"><table class="heat" id="heat"></table></div>
+        </div>
+      </section>
+</section>
+<section class="workspace-view" id="panel-image" role="tabpanel" aria-labelledby="view-image" hidden>
+<section class="sheet" id="imgSec">
         <div class="sec-h"><h3>감정 이미지</h3><p>분석한 감정과 시의 소재로 그림을 만듭니다</p></div>
         <div class="tabs" role="tablist" aria-label="이미지 생성 방식">
           <button type="button" role="tab" id="tabArt" aria-selected="true">감정 수묵화 · 브라우저에서 생성</button>
@@ -275,31 +473,12 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
           </div>
         </div>
       </section>
-
-      <section class="sheet">
-        <div class="sec-h"><h3>비슷한 감성의 시</h3><p>감정 벡터 코사인 유사도 기준</p></div>
-        <div class="recs" id="recs"></div>
-      </section>
-
-      <section class="grid2">
-        <div class="sheet">
-          <div class="sec-h"><h3>감성 지도</h3><p>감정 벡터를 2차원으로 투영(PCA)</p></div>
-          <div id="map"></div>
-          <div class="legend" id="mapLegend"></div>
-          <dl class="axis-guide" id="mapGuide"></dl>
-        </div>
-        <div class="sheet">
-          <div class="sec-h"><h3>전체 비교</h3><p>시 × 정서 비율(%) · 행을 누르면 이동</p></div>
-          <div class="scroll"><table class="heat" id="heat"></table></div>
-        </div>
-      </section>
-
-      <footer>
-        수록 작품은 모두 저작권 보호기간이 끝난 작품이며, 표기는 교과서에 널리 실린 현대 표기를 따랐습니다.
-        감정 사전 점수는 시어 일치(부분 문자열)로 계산하므로 ‘달리고’의 ‘달’처럼 문맥과 다른 일치가 생길 수 있습니다. 해석 기반 프로필은 문학 해석을 바탕으로 정서 강도를 0–1로 부여한 값입니다.
-      </footer>
-    </main>
-  </div>
+</section>
+  </main>
+  <footer class="site-note">
+    본문 출처는 각 작품에 표시합니다. 감정 사전은 시어의 부분 문자열을 세고, 해석 프로필은 작품을 읽고 판단한 감정 강도를 사용합니다.
+    <a href="https://github.com/aktlfna13-eng/korean-poetry-emotion-map#2-수록-작품과-출처">작품 목록과 출처</a>
+  </footer>
 </div>
 <div id="tip" role="tooltip"></div>
 
@@ -734,9 +913,11 @@ const legendHTML=idx=>idx.map(i=>`<span><i style="background:${EMOS[i].c}"></i>$
 
 /* ---------- 6. 렌더링 ---------- */
 function renderShelf(){
+  $('catalogCount').textContent=POEMS.length+'편';
   $('shelf').innerHTML=all().map(p=>{const d=topIdx(finalVec(p))[0];
     return `<li><button type="button" data-id="${p.id}" aria-current="${p.id===selId}"><span class="dot" style="background:${EMOS[d].c}"></span><span class="t">${esc(p.title)}<span class="p">${esc(p.poet)}${p.year?' · '+p.year:''}</span></span></button></li>`}).join('');
   $('shelf').querySelectorAll('button').forEach(b=>b.onclick=()=>select(b.dataset.id));
+  updateShelfControls();
 }
 function renderPoem(p){
   $('ptitle').textContent=p.title;
@@ -751,10 +932,11 @@ function renderPoem(p){
 }
 function renderSummary(p,v,recs){
   const t=topIdx(v);const d=t[0];
-  $('dominant').innerHTML=`<span class="big">${EMOS[d].name}</span><span class="chip"><i style="background:${EMOS[d].c}"></i>${pct(v[d])}%</span>`+
-    (v[t[1]]>0?`<span class="chip"><i style="background:${EMOS[t[1]].c}"></i>${EMOS[t[1]].name} ${pct(v[t[1]])}%</span>`:'');
+  const hasEmotion=sum(v)>0;
+  $('dominant').innerHTML=hasEmotion ? `<span class="big">${EMOS[d].name}</span><span class="chip"><i style="background:${EMOS[d].c}"></i>${pct(v[d])}%</span>`+
+    (v[t[1]]>0?`<span class="chip"><i style="background:${EMOS[t[1]].c}"></i>${EMOS[t[1]].name} ${pct(v[t[1]])}%</span>`:'') : '<span class="big">감지된 정서 없음</span>';
   const max=Math.max(...v)||1;
-  $('bars').innerHTML=t.filter(i=>v[i]>0).slice(0,5).map(i=>`<span>${EMOS[i].name}</span><div class="track"><div class="fill" style="width:${v[i]/max*100}%;background:${EMOS[i].c}"></div></div><span class="v">${pct(v[i])}%</span>`).join('');
+  $('bars').innerHTML=t.filter(i=>v[i]>0).map(i=>`<span>${EMOS[i].name}</span><div class="track"><div class="fill" style="width:${v[i]/max*100}%;background:${EMOS[i].c}"></div></div><span class="v">${pct(v[i])}%</span>`).join('');
   let theme=p.theme,speaker=p.speaker,devices=p.devices,interp=p.interp,key=p.key;
   if(!p.cur){
     const tops=t.filter(i=>v[i]>0).slice(0,2);
@@ -764,7 +946,7 @@ function renderSummary(p,v,recs){
     interp=tops.length?`감정 사전으로 분석하면 이 시는 ‘${EMOS[tops[0]].name}’(${pct(v[tops[0]])}%)`+(tops[1]!==undefined?`와 ‘${EMOS[tops[1]].name}’(${pct(v[tops[1]])}%)`:'')+`의 정서가 두드러집니다. 판단의 근거가 된 시어는 ${ws}입니다. 라이브러리 15편 가운데 감정 구성이 가장 비슷한 시는 「${recs[0].p.title}」(${recs[0].p.poet})이며 유사도는 ${pct(recs[0].s)}%입니다. 사전 기반 분석은 반어나 역설을 읽지 못하므로, 해석은 시어의 문맥과 함께 확인해야 합니다.`:'감정 사전과 일치하는 시어를 찾지 못했습니다. 다른 시를 입력하거나 사전에 시어를 추가해 보세요.';
     const best=p.lex.lines.map(l=>[sum(l.c),l.t]).sort((a,b)=>b[0]-a[0])[0];key=best&&best[0]?best[1]:'';
   }
-  $('facts').innerHTML= $('facts').innerHTML = `
+  $('facts').innerHTML = `
     <dt>주제</dt><dd>${esc(theme)}</dd>
     <dt>화자</dt><dd>${esc(speaker)}</dd>
     <dt>표현</dt><dd>${esc(devices)}</dd>
@@ -839,7 +1021,7 @@ function renderSankey(p,v){
     g+=`<rect x="${xE}" y="${e.y}" width="${eW}" height="${e.h}" rx="3" style="fill:${EMOS[i].c}" tabindex="0" data-tip="<b>${EMOS[i].name}</b> ${pct(v[i])}%"/>`;
     g+=`<text x="${xE+eW+8}" y="${e.y+e.h/2-2}" font-size="13" font-weight="600" style="fill:var(--ink)">${EMOS[i].name}</text><text x="${xE+eW+8}" y="${e.y+e.h/2+14}" font-size="11.5" style="fill:var(--ink-2)">${pct(v[i])}%</text>`});
   if(!words.length)g+=`<text x="${xW}" y="${H/2}" text-anchor="end" font-size="13" style="fill:var(--muted)">일치 시어 없음</text>`;
-  const theme=p.cur?p.theme:(emoTop.map(i=>EMOS[i].name).slice(0,2).join('과 ')+'의 정서');
+  const theme=p.cur?p.theme:emoTop.length?emoTop.map(i=>EMOS[i].name).slice(0,2).join('과 ')+'의 정서':'감지된 정서 없음';
   g+=`<rect x="${xT}" y="${tTop}" width="${tW}" height="${tH}" rx="10" style="fill:var(--bg);stroke:var(--line)"/>`;
   let ty=tTop+34;
   wrapText(theme,13).forEach(l=>{g+=`<text x="${xT+18}" y="${ty}" font-size="19" style="fill:var(--ink);font-family:var(--f-display)">${esc(l)}</text>`;ty+=26});
@@ -851,8 +1033,12 @@ function renderSankey(p,v){
   $('sankey').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" style="min-width:640px" role="img" aria-label="시어에서 감정, 주제로 이어지는 분석 다이어그램">${g}</svg>`;
   bindTips($('sankey'));
 }
-function getRecs(p){const v=finalVec(p);return POEMS.filter(q=>q.id!==p.id).map(q=>({p:q,s:cosine(v,finalVec(q))})).sort((a,b)=>b.s-a.s).slice(0,3)}
+function getRecs(p){const v=finalVec(p);if(!sum(v))return [];return POEMS.filter(q=>q.id!==p.id).map(q=>({p:q,s:cosine(v,finalVec(q))})).sort((a,b)=>b.s-a.s).slice(0,3)}
 function renderRecs(p,recs){
+  if(!recs.length){
+    $('recs').innerHTML='<p class="empty-result">감지된 정서가 없어 비슷한 시를 추천할 수 없습니다.</p>';
+    return;
+  }
   const v=finalVec(p);const tv=topIdx(v).slice(0,3);
   $('recs').innerHTML=recs.map((r,k)=>{const q=finalVec(r.p);const shared=topIdx(q).slice(0,3).filter(i=>tv.includes(i)&&q[i]>.05&&v[i]>.05);
     const why=shared.length?`공통 정서: ${shared.map(i=>EMOS[i].name).join(', ')}`:'정서 구성이 부분적으로 겹칩니다';
@@ -910,7 +1096,7 @@ function renderMap(p,recs){
   const load=u=>topIdx(u.map(Math.abs)).filter(i=>Math.abs(u[i])>.15).slice(0,4).map(i=>`<span class="ld"><i style="background:${EMOS[i].c}"></i>${EMOS[i].name} ${u[i]>0?'+':'−'}${Math.abs(u[i]).toFixed(2)}</span>`).join('');
   $('mapGuide').innerHTML=`<dt>가로축</dt><dd><b>왼쪽 ← ${ax.neg}</b> · <b>${ax.pos} → 오른쪽</b><br><span class="sub">주성분 1, 시들 사이 감정 차이의 ${pct(ratio[0])}%를 설명</span><div class="lds">${load(comps[0])}</div></dd>`+
     `<dt>세로축</dt><dd><b>아래 ↓ ${ay.neg}</b> · <b>${ay.pos} ↑ 위</b><br><span class="sub">주성분 2, 추가로 ${pct(ratio[1])}%를 설명</span><div class="lds">${load(comps[1])}</div></dd>`+
-    `<dt>읽는 법</dt><dd>점이 가까울수록 감정 구성이 비슷합니다. 점선 교차점은 15편의 평균 감정이고, 축 끝에 적힌 정서가 강한 시일수록 그쪽으로 놓입니다. 숫자는 각 정서가 축에 기여하는 정도(적재값)입니다. 가중치를 바꾸거나 시를 직접 입력하면 축도 다시 계산됩니다.</dd>`;
+    `<dt>읽는 법</dt><dd>점이 가까울수록 감정 구성이 비슷합니다. 점선 교차점은 지도에 표시된 ${ps.length}편의 평균 감정이고, 축 끝에 적힌 정서가 강한 시일수록 그쪽으로 놓입니다. 숫자는 각 정서가 축에 기여하는 정도(적재값)입니다. 가중치를 바꾸거나 시를 직접 입력하면 축도 다시 계산됩니다.</dd>`;
   bindTips($('map'));
 }
 function renderHeat(p){
@@ -1042,6 +1228,7 @@ const SCENE_KO={
 };
 function buildPromptKo(p,v){
   const t=topIdx(v).filter(i=>v[i]>.05).slice(0,3);
+  if(!t.length) return '감지된 정서가 없어 이미지 프롬프트를 만들 수 없습니다.';
   const names=[...motifsOf(p)].map(k=>MOTIFS.find(m=>m.k===k).name);
   const scene=SCENE_KO[p.id]||`시에 나오는 소재(${names.join(', ')||'자연'})가 어우러진 서정적인 풍경`;
   const key=p.key||(p.lex.lines.map(l=>[sum(l.c),l.t]).sort((a,b)=>b[0]-a[0])[0]||[0,''])[1];
@@ -1062,7 +1249,13 @@ function setMode(m){imgMode=m;$('tabArt').setAttribute('aria-selected',m==='art'
   const has=$('aiImg').dataset.loaded==='1';$('aiImg').hidden=m!=='ai'||!has;
   const st=$('aiState');if(m==='ai'&&!has&&!st.dataset.busy){st.hidden=false;if(!st.textContent)st.textContent='Gemini에서 만든 그림을 ‘이미지 불러오기’로 가져오면 이 자리에 나타납니다.'}else if(m!=='ai')st.hidden=true}
 function renderImage(p,v){
-  if(promptFor!==p.id){promptFor=p.id;$('prompt').value=buildPromptKo(p,v);const img=$('aiImg');img.dataset.loaded='';img.hidden=true;$('aiState').textContent='';$('aiLink').textContent='';}
+  const promptKey=JSON.stringify([p.id,p.title,p.text]);
+  const generated=buildPromptKo(p,v);
+  if(promptFor!==promptKey || $('prompt').dataset.generated!==generated){
+    $('prompt').value=generated;
+    $('prompt').dataset.generated=generated;
+  }
+  if(promptFor!==promptKey){promptFor=promptKey;const img=$('aiImg');img.dataset.loaded='';img.hidden=true;$('aiState').textContent='';$('aiLink').textContent='';}
   const draw=()=>paintArt(p,v);
   if(fontsReady)draw();else{draw();Promise.all([document.fonts.load('44px "Song Myung"'),document.fonts.load('34px "Gowun Batang"')]).then(()=>{fontsReady=true;draw()}).catch(()=>{fontsReady=true})}
   setMode(imgMode);
@@ -1096,12 +1289,63 @@ function render(){
   const p=all().find(q=>q.id===selId)||POEMS[0];const v=finalVec(p);const recs=getRecs(p);
   renderShelf();renderPoem(p);renderSummary(p,v,recs);renderRadar(p,v,recs[0]);renderFlow(p);renderSankey(p,v);renderImage(p,v);renderRecs(p,recs);renderMap(p,recs);renderHeat(p);
 }
-function select(id){selId=id;hideTip();render()}
+const shelfList = $('shelf');
+function updateShelfControls(){
+  $('shelfPrev').disabled = shelfList.scrollLeft <= 1;
+  $('shelfNext').disabled = shelfList.scrollLeft + shelfList.clientWidth >= shelfList.scrollWidth - 1;
+}
+for(const [id, direction] of [['shelfPrev',-1],['shelfNext',1]]){
+  $(id).addEventListener('click',()=>shelfList.scrollBy({
+    left: direction * Math.max(110, shelfList.clientWidth * .7),
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  }));
+}
+shelfList.addEventListener('scroll',updateShelfControls,{passive:true});
+window.addEventListener('resize',updateShelfControls);
+const viewTabs = [...document.querySelectorAll('.view-tabs [role="tab"]')];
+function activateView(tab){
+  for(const button of viewTabs){
+    const selected = button === tab;
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
+    $(button.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+for(const [i, tab] of viewTabs.entries()){
+  tab.addEventListener('click',()=>activateView(tab));
+  tab.addEventListener('keydown',event=>{
+    const offsets = {ArrowRight:1,ArrowLeft:-1};
+    const offset = offsets[event.key];
+    if(!offset && event.key!=='Home' && event.key!=='End') return;
+    event.preventDefault();
+    const next = event.key==='Home' ? 0 : event.key==='End' ? viewTabs.length-1 : (i+offset+viewTabs.length)%viewTabs.length;
+    activateView(viewTabs[next]);
+    viewTabs[next].focus();
+  });
+}
+function select(id){
+  const selectedFromShelf = document.activeElement?.closest('#shelf button');
+  const shelfLeft = $('shelf').scrollLeft;
+  selId=id;
+  hideTip();
+  activateView($('view-read'));
+  render();
+  if(selectedFromShelf) $('shelf').querySelector('[aria-current="true"]')?.focus({preventScroll:true});
+  $('shelf').scrollLeft=shelfLeft;
+}
 
 $('w').addEventListener('input',e=>{W=e.target.value/100;$('wv').textContent=e.target.value+'%';render()});
-$('mine').addEventListener('submit',e=>{e.preventDefault();const text=$('mtext').value.trim();if(!text){$('mtext').focus();return}
+$('mine').addEventListener('submit',e=>{e.preventDefault();const text=$('mtext').value.trim();
+  if(!text){
+    $('mineStatus').textContent='시 본문을 입력해 주세요.';
+    $('mineStatus').hidden=false;
+    $('mtext').focus();
+    return;
+  }
+  $('mineStatus').hidden=true;
+  $('inputTools').open=false;
   const title=$('mtitle').value.trim()||'내가 입력한 시';
-  custom={id:'custom',title,poet:'직접 입력',year:'',text,lex:lexAnalyze(text),cur:null};selId='custom';render();
+  custom={id:'custom',title,poet:'직접 입력',year:'',text,lex:lexAnalyze(text),cur:null};select('custom');
   window.scrollTo({top:0,behavior:'auto'})});
 render();
 </script>
