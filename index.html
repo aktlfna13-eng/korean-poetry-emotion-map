@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="한국 근대 명시 10편의 감정을 분석하고 다이어그램, 감정 이미지, 유사 감성 시 추천을 제공하는 웹앱">
+<meta name="description" content="한국 근대 명시 15편의 감정을 분석하고 다이어그램, 감정 이미지, 유사 감성 시 추천을 제공하는 웹앱">
 <title>명시 감정 지도</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,7 +163,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 <div class="wrap">
   <header class="top">
     <h1><small>감성컴퓨팅 실습 · 한국 명시 감정 분석</small>명시 감정 지도</h1>
-    <p>한국 근대시 10편의 정서를 감정 사전과 문학적 해석으로 함께 분석합니다. 시를 고르면 감정 분포, 행별 흐름, 시어–감정–주제 다이어그램, 비슷한 감성의 시 추천이 나타납니다.</p>
+    <p>한국 근대시 15편의 정서를 감정 사전과 문학적 해석으로 함께 분석합니다. 시를 고르면 감정 분포, 행별 흐름, 시어–감정–주제 다이어그램, 비슷한 감성의 시 추천이 나타납니다.</p>
   </header>
 
   <div class="app">
@@ -187,7 +187,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 뒷문 밖에는 갈잎의 노래
 엄마야 누나야 강변 살자</textarea>
         <button class="btn" type="submit">분석하기</button>
-        <p class="hint">직접 입력한 시는 감정 사전으로만 분석하고, 10편 중 가장 비슷한 시를 추천합니다.</p>
+        <p class="hint">직접 입력한 시는 감정 사전으로만 분석하고, 15편 중 가장 비슷한 시를 추천합니다.</p>
       </form>
     </aside>
 
@@ -336,7 +336,7 @@ const KWRE=new RegExp(KW.map(o=>o.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join(
 
 /* ---------- 3. 시 라이브러리 ---------- */
 const POEMS=[
-{id:'azalea',title:'진달래꽃',poet:'김소월',year:'1922',
+{id:'azalea',title:'진달래꽃',poet:'김소월',year:'1922', poetDeath:1934, source:'『개벽』 제25호 발표 · 본문은 예시 앱 수록본',
 text:`나 보기가 역겨워
 가실 때에는
 말없이 고이 보내 드리오리다
@@ -385,7 +385,7 @@ theme: '고양이의 모습과 감각을 통해 느끼는 봄의 분위기',spea
 interp: '화자는 고양이의 여러 모습을 살피며 봄의 분위기를 떠올린다. 고양이의 털과 눈처럼 가까이에서 관찰할 수 있는 대상이 봄을 구체적으로 느끼게 해 준다. 고양이의 모습이 바뀔 때마다 봄도 여러 감각으로 다가온다.',
 key: '푸른 봄의 생기가 뛰놀아라',
 profile: { calm: 0.8, joy: 0.6 }},
-{id:'seosi',title:'서시',poet:'윤동주',year:'1941',
+{id:'seosi',title:'서시',poet:'윤동주',year:'1941', poetDeath:1945, source:'『하늘과 바람과 별과 시』 수록 ',
 text:`죽는 날까지 하늘을 우러러
 한 점 부끄럼이 없기를,
 잎새에 이는 바람에도
@@ -458,7 +458,7 @@ interp:"화자는 님이 떠나자 오래 지켜 온 약속마저 사라진 듯�
 key:'떠날 때에 다시 만날 것을 믿습니다',
 profile:{"love": 0.95, "sad": 0.83, "hope": 0.8, "long": 0.62}},
 
-{id:'gwangya',title:'광야',poet:'이육사',year:'1945',
+{id:'gwangya',title:'광야',poet:'이육사',year:'1945', poetDeath:1944, source:'『자유신문』 1945년 12월 17일자 발표 ',
 text:`까마득한 날에
 하늘이 처음 열리고
 어디 닭 우는 소리 들렸으랴
@@ -522,7 +522,7 @@ theme: "밤이 끝나기 전에 상대와 만나려는 절박한 열망", speake
 interp: "매 연에서 마돈나를 부르는 목소리는 기다림이 얼마나 절박한지 보여 준다. 새벽을 알리는 소리와 꺼져 가는 불빛 때문에 만날 수 있는 시간이 줄어드는 듯하다. 화자가 침실을 부활의 동굴로 부르는 데서 두 사람이 현재의 불안과 제약을 벗어나고 싶어 한다고 읽을 수 있다.",
 key: "갈 테면, 우리가 가자",
 profile: {"long": 0.9, "love": 0.8, "hope": 0.35, "sad": 0.3}},
-{id:'moran',title:'모란이 피기까지는',poet:'김영랑',year:'1934',
+{id:'moran',title:'모란이 피기까지는',poet:'김영랑',year:'1934', poetDeath:1950, source:'『문학』 제3호 발표 ',
 text:`모란이 피기까지는
 나는 아직 나의 봄을 기다리고 있을 테요
 모란이 뚝뚝 떨어져 버린 날
@@ -761,10 +761,15 @@ function renderSummary(p,v,recs){
     const ws=p.lex.words.slice(0,5).map(w=>`‘${w.w}’`).join(', ');
     theme=tops.length?tops.map(i=>EMOS[i].name).join('과 ')+'의 정서':'뚜렷한 정서 없음';
     speaker='직접 입력한 시 (사전 기반 분석)';devices='—';
-    interp=tops.length?`감정 사전으로 분석하면 이 시는 ‘${EMOS[tops[0]].name}’(${pct(v[tops[0]])}%)`+(tops[1]!==undefined?`와 ‘${EMOS[tops[1]].name}’(${pct(v[tops[1]])}%)`:'')+`의 정서가 두드러집니다. 판단의 근거가 된 시어는 ${ws}입니다. 라이브러리 10편 가운데 감정 구성이 가장 비슷한 시는 「${recs[0].p.title}」(${recs[0].p.poet})이며 유사도는 ${pct(recs[0].s)}%입니다. 사전 기반 분석은 반어나 역설을 읽지 못하므로, 해석은 시어의 문맥과 함께 확인해야 합니다.`:'감정 사전과 일치하는 시어를 찾지 못했습니다. 다른 시를 입력하거나 사전에 시어를 추가해 보세요.';
+    interp=tops.length?`감정 사전으로 분석하면 이 시는 ‘${EMOS[tops[0]].name}’(${pct(v[tops[0]])}%)`+(tops[1]!==undefined?`와 ‘${EMOS[tops[1]].name}’(${pct(v[tops[1]])}%)`:'')+`의 정서가 두드러집니다. 판단의 근거가 된 시어는 ${ws}입니다. 라이브러리 15편 가운데 감정 구성이 가장 비슷한 시는 「${recs[0].p.title}」(${recs[0].p.poet})이며 유사도는 ${pct(recs[0].s)}%입니다. 사전 기반 분석은 반어나 역설을 읽지 못하므로, 해석은 시어의 문맥과 함께 확인해야 합니다.`:'감정 사전과 일치하는 시어를 찾지 못했습니다. 다른 시를 입력하거나 사전에 시어를 추가해 보세요.';
     const best=p.lex.lines.map(l=>[sum(l.c),l.t]).sort((a,b)=>b[0]-a[0])[0];key=best&&best[0]?best[1]:'';
   }
-  $('facts').innerHTML=`<dt>주제</dt><dd>${esc(theme)}</dd><dt>화자</dt><dd>${esc(speaker)}</dd><dt>표현</dt><dd>${esc(devices)}</dd>`;
+  $('facts').innerHTML= $('facts').innerHTML = `
+    <dt>주제</dt><dd>${esc(theme)}</dd>
+    <dt>화자</dt><dd>${esc(speaker)}</dd>
+    <dt>표현</dt><dd>${esc(devices)}</dd>
+    ${p.source ? `<dt>본문 출처</dt><dd>${esc(p.source)}</dd>` : ''}
+  `;
   $('interp').textContent=interp;
   $('keyline').textContent=key;$('keyline').hidden=!key;
 }
@@ -905,7 +910,7 @@ function renderMap(p,recs){
   const load=u=>topIdx(u.map(Math.abs)).filter(i=>Math.abs(u[i])>.15).slice(0,4).map(i=>`<span class="ld"><i style="background:${EMOS[i].c}"></i>${EMOS[i].name} ${u[i]>0?'+':'−'}${Math.abs(u[i]).toFixed(2)}</span>`).join('');
   $('mapGuide').innerHTML=`<dt>가로축</dt><dd><b>왼쪽 ← ${ax.neg}</b> · <b>${ax.pos} → 오른쪽</b><br><span class="sub">주성분 1, 시들 사이 감정 차이의 ${pct(ratio[0])}%를 설명</span><div class="lds">${load(comps[0])}</div></dd>`+
     `<dt>세로축</dt><dd><b>아래 ↓ ${ay.neg}</b> · <b>${ay.pos} ↑ 위</b><br><span class="sub">주성분 2, 추가로 ${pct(ratio[1])}%를 설명</span><div class="lds">${load(comps[1])}</div></dd>`+
-    `<dt>읽는 법</dt><dd>점이 가까울수록 감정 구성이 비슷합니다. 점선 교차점은 10편의 평균 감정이고, 축 끝에 적힌 정서가 강한 시일수록 그쪽으로 놓입니다. 숫자는 각 정서가 축에 기여하는 정도(적재값)입니다. 가중치를 바꾸거나 시를 직접 입력하면 축도 다시 계산됩니다.</dd>`;
+    `<dt>읽는 법</dt><dd>점이 가까울수록 감정 구성이 비슷합니다. 점선 교차점은 15편의 평균 감정이고, 축 끝에 적힌 정서가 강한 시일수록 그쪽으로 놓입니다. 숫자는 각 정서가 축에 기여하는 정도(적재값)입니다. 가중치를 바꾸거나 시를 직접 입력하면 축도 다시 계산됩니다.</dd>`;
   bindTips($('map'));
 }
 function renderHeat(p){
